@@ -44,6 +44,7 @@ button[disabled]{opacity:.45;cursor:default}
 .foot{background:var(--navy);color:#8FA3CE;font-size:11px;font-weight:600;letter-spacing:2.6px;
  text-transform:uppercase;text-align:center;padding-block:18px;
  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.only{display:block;margin-top:10px;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--red)}
 [hidden]{display:none!important}</style></head><body>
 <div id="app">
 <div class="mast"><img src="https://adamlaxpbvckihfscljf.supabase.co/storage/v1/object/public/office/img/lockup-sec.png" alt="The Office of Gustavo Saldanha — Secretary"></div><div class="rule"></div>
@@ -65,9 +66,10 @@ button[disabled]{opacity:.45;cursor:default}
 </section>
 
 <section id="s2"><div class="sh"><b>02</b><span>Monday&rsquo;s handover</span></div>
-<label>Can you make it?<span class="hint">Monday, break, English Flex Space. Bring your advisor.</span>
+<label>Can you make it?<span class="hint" id="slot">Monday, break &middot; English Flex Space. Bring your advisor.</span>
+<span class="only" id="only" hidden>This is the only slot I have.</span>
 <select name="attending"><option value="">Choose&hellip;</option><option>Yes, I&rsquo;ll be there</option><option>No, I can&rsquo;t make it</option></select></label>
-<label>If you can&rsquo;t, which day and time works?<input type="text" name="alt_time"></label>
+<label id="altLbl">If you can&rsquo;t, which day and time works?<input type="text" name="alt_time"></label>
 </section>
 
 <section id="s3"><div class="sh"><b>03</b><span>Your mandate</span></div>
@@ -109,8 +111,8 @@ button[disabled]{opacity:.45;cursor:default}
 <script>
 var API="https://adamlaxpbvckihfscljf.supabase.co/functions/v1/office";
 var PEOPLE={
-  arthur:{name:"Arthur Fabbri", first:"Arthur", monday:true},
-  joao:{name:"Jo\u00e3o Fabbri", first:"Jo\u00e3o", monday:false}
+  arthur:{name:"Arthur Fabbri", first:"Arthur", meet:{when:"Monday, break", where:"English Flex Space", only:false}},
+  joao:{name:"Jo\u00e3o Fabbri", first:"Jo\u00e3o", meet:{when:"Monday, 1:30 pm", where:"English Flex Space", only:true}}
 };
 var who=(new URLSearchParams(location.search).get('r')||'').toLowerCase();
 var P=PEOPLE[who]||null;
@@ -122,11 +124,10 @@ if(P){
   document.getElementById('whoName').textContent=P.name;
   document.getElementById('lblName').hidden=true;
   document.getElementById('notme').onclick=function(){location.search='';};
-  if(!P.monday){
-    document.getElementById('s2').hidden=true;
-    document.getElementById('s6').querySelector('.sh span').textContent='Anything else';
-    document.getElementById('lblCover').hidden=true;
-    document.getElementById('lede').textContent='You were elected class rep. This takes about three minutes. It gives the office what it needs to set you up.';
+  document.getElementById('slot').textContent=P.meet.when+' \u00b7 '+P.meet.where+'. Bring your advisor.';
+  if(P.meet.only){
+    document.getElementById('only').hidden=false;
+    document.getElementById('altLbl').firstChild.nodeValue='If you cannot, tell me what would work and I will see what I can do';
   }
 }
 
@@ -142,7 +143,7 @@ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.s
 var n=(P?P.first:d.full_name.split(' ')[0]).replace(/[<>&]/g,'');
 document.getElementById('app').innerHTML='<div class="mast"><img src="https://adamlaxpbvckihfscljf.supabase.co/storage/v1/object/public/office/img/lockup-sec.png" alt="The Office of Gustavo Saldanha — Secretary"></div><div class="rule"></div>'+
 '<div class="wrap"><h1>Thank you,<br><em>'+n+'</em></h1><div class="dash"></div>'+
-'<p class="lede">That is on file.'+(!P||P.monday?' See you Monday.':'')+'</p></div><div class="foot">The Office of Gustavo Saldanha &middot; Secretary</div>';
+'<p class="lede">That is on file. See you Monday.</p></div><div class="foot">The Office of Gustavo Saldanha &middot; Secretary</div>';
 window.scrollTo(0,0);})
 .catch(function(){b.disabled=false;m.style.color='#C8102E';
 m.textContent='That did not send. Try again in a moment.';});

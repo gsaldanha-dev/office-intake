@@ -1,78 +1,107 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Class Representative</title><style>:root{--navy:#0A1A48;--red:#C8102E;--ink:#1B2337;--mut:#78859F;--line:#DCE2EC;--bg:#fff;--fld:#FBFCFE}
+<title>Class Representative</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"><style>:root{--navy:#0A1A48;--red:#C8102E;--ink:#121A2E;--mut:#6E7B98;--line:#D9E0EC;--bg:#fff;--fld:#F7F9FC;--head:#0A1A48}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',Times,serif}
-.wrap{max-width:620px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:46px 80px}
-.lh{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.lh .a{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--mut)}
-.lh .b{font-size:34px;letter-spacing:1px;color:var(--navy);margin:12px 0 0;font-weight:700;line-height:1.1}
-.lh .r1{width:min(320px,70%);height:2px;background:var(--navy);margin:16px auto 0}
-.lh .r2{width:76px;height:2px;background:var(--red);margin:5px auto 0}
-.lh .c{font-size:11px;letter-spacing:3.4px;text-transform:uppercase;color:var(--mut);margin:14px 0 0}
-h1{font-size:30px;font-weight:400;line-height:1.25;color:var(--navy);margin:38px 0 0}
-.lede{font-size:17px;line-height:1.78;margin:20px 0 0}
-h2{font-size:11px;letter-spacing:2.8px;text-transform:uppercase;color:var(--mut);font-weight:400;margin:48px 0 0;padding-top:14px;border-top:1px solid var(--navy)}
-label{display:block;margin:24px 0 0;font-size:17px;line-height:1.5}
-.hint{display:block;font-size:14px;color:var(--mut);margin-top:5px;line-height:1.6}
-input[type=text],textarea,select{width:100%;margin-top:9px;padding:12px 13px;border:1px solid var(--line);border-radius:0;font-family:inherit;font-size:16px;color:var(--ink);background:var(--fld)}
-textarea{min-height:78px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--navy);outline-offset:-2px}
-.tick{display:flex;gap:11px;align-items:flex-start;margin:18px 0 0;font-size:16px;line-height:1.55}
-.tick input{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--red)}
-.act{text-align:center;margin:46px 0 0}
-button{font-family:inherit;font-size:12px;letter-spacing:3.2px;text-transform:uppercase;color:var(--navy);background:none;border:1px solid var(--navy);padding:15px 40px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+ font-size:16px;-webkit-font-smoothing:antialiased}
+.mast{background:var(--navy);text-align:center;
+ padding-block:30px 28px;
+ padding-left:max(20px,env(safe-area-inset-left,0px));
+ padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mast img{width:360px;max-width:78%;height:auto;display:inline-block}
+.rule{height:6px;background:var(--red)}
+.wrap{max-width:660px;margin:0 auto;
+ padding-left:max(20px,env(safe-area-inset-left,0px));
+ padding-right:max(20px,env(safe-area-inset-right,0px));
+ padding-block:52px 84px}
+h1{font-size:clamp(34px,8vw,54px);font-weight:900;letter-spacing:-.02em;line-height:.98;
+ color:var(--head);margin:0;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+.dash{width:92px;height:6px;background:var(--red);margin:24px 0 0}
+.lede{font-size:18px;line-height:1.62;color:var(--mut);margin:24px 0 0;max-width:46em}
+section{margin-top:54px;border-top:2px solid var(--navy);padding-top:20px}
+.sh{display:flex;align-items:baseline;gap:16px}
+.sh b{font-size:40px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.03em}
+.sh span{font-size:13px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--navy)}
+label{display:block;margin:26px 0 0;font-size:16px;font-weight:600;line-height:1.45}
+.hint{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:6px;line-height:1.6}
+input[type=text],textarea,select{width:100%;margin-top:10px;padding:13px 14px;
+ border:1.5px solid var(--line);border-radius:3px;font-family:inherit;font-size:16px;
+ font-weight:500;color:var(--ink);background:var(--fld)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);background:var(--bg)}
+.tick{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0}
+.tick input{margin-top:3px;width:19px;height:19px;flex:0 0 auto;accent-color:var(--red)}
+.tick label{margin:0;font-weight:600}
+button{display:block;width:100%;margin:52px 0 0;border:0;border-radius:3px;
+ background:var(--red);color:#fff;font-family:inherit;font-size:15px;font-weight:700;
+ letter-spacing:3px;text-transform:uppercase;padding:21px;cursor:pointer}
 button[disabled]{opacity:.45;cursor:default}
-.msg{margin-top:18px;font-size:15px;color:var(--red);min-height:20px;text-align:center}
-.foot{border-top:1px solid var(--line);margin-top:54px;padding-top:14px;text-align:center;font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:var(--mut)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--ink:#E7ECF7;--mut:#95A2BF;--line:#27314C;--fld:#121A2E;--navy:#C9D6F2;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1020;--ink:#E7ECF7;--mut:#95A2BF;--line:#27314C;--fld:#121A2E;--navy:#C9D6F2;color-scheme:dark}</style></head><body>
-<div class="wrap" id="app">
-<div class="lh"><div class="a">The Office of</div><div class="b">Gustavo Saldanha</div><div class="r1"></div><div class="r2"></div><div class="c">Secretary &middot; Student Council</div></div>
+.msg{margin-top:16px;font-size:15px;font-weight:600;color:var(--red);min-height:20px;text-align:center}
+.note{margin-top:30px;font-size:13px;color:var(--mut);text-align:center;line-height:1.6}
+.foot{background:var(--navy);color:#8FA3CE;font-size:11px;font-weight:600;letter-spacing:2.6px;
+ text-transform:uppercase;text-align:center;padding-block:18px;
+ padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0B1020;--ink:#E9EEF9;--mut:#93A1C0;--line:#283457;--fld:#121A2E;--head:#E9EEF9;color-scheme:dark}
+ section{border-top-color:#2E3C64}}
+:root[data-theme="dark"]{--bg:#0B1020;--ink:#E9EEF9;--mut:#93A1C0;--line:#283457;--fld:#121A2E;--head:#E9EEF9;color-scheme:dark}</style></head><body>
+<div id="app">
+<div class="mast"><img src="https://adamlaxpbvckihfscljf.supabase.co/storage/v1/object/public/office/img/lockup-white.png" alt="The Office of Gustavo Saldanha — Secretary"></div><div class="rule"></div>
+<div class="wrap">
 <form id="f">
-<h1>Class Representative<br>taking office</h1>
+<h1>Class<br>Representative<br><em>Taking office</em></h1>
+<div class="dash"></div>
 <p class="lede">You were elected class rep. This takes about three minutes. It gives the office what it needs to set you up, and it sets the agenda for Monday.</p>
 
-<h2>1 &middot; Who you are</h2>
+<section><div class="sh"><b>01</b><span>Who you are</span></div>
 <label>Your name<input type="text" name="full_name" required></label>
 <label>Your tutor group<input type="text" name="tutor_group"></label>
-<label>Do you read your school email?<select name="reads_email"><option value="">&mdash;</option><option>Yes</option><option>Not really</option></select></label>
+<label>Do you read your school email?<select name="reads_email"><option value="">Choose&hellip;</option><option>Yes</option><option>Not really</option></select></label>
+</section>
 
-<h2>2 &middot; Monday&rsquo;s handover</h2>
+<section><div class="sh"><b>02</b><span>Monday&rsquo;s handover</span></div>
 <label>Can you make it?<span class="hint">Monday, break, English Flex Space. Bring your advisor.</span>
-<select name="attending"><option value="">&mdash;</option><option>Yes, I&rsquo;ll be there</option><option>No, I can&rsquo;t make it</option></select></label>
+<select name="attending"><option value="">Choose&hellip;</option><option>Yes, I&rsquo;ll be there</option><option>No, I can&rsquo;t make it</option></select></label>
 <label>If you can&rsquo;t, which day and time works?<input type="text" name="alt_time"></label>
+</section>
 
-<h2>3 &middot; Your mandate</h2>
+<section><div class="sh"><b>03</b><span>Your mandate</span></div>
 <label>What has your class asked you to raise?<span class="hint">Up to three. If you haven&rsquo;t asked them yet, ask before Monday &mdash; it is the most useful thing you can bring.</span>
 <input type="text" name="mandate_1" placeholder="One"></label>
-<label style="margin-top:10px"><input type="text" name="mandate_2" placeholder="Two"></label>
-<label style="margin-top:10px"><input type="text" name="mandate_3" placeholder="Three"></label>
+<label style="margin-top:12px"><input type="text" name="mandate_2" placeholder="Two"></label>
+<label style="margin-top:12px"><input type="text" name="mandate_3" placeholder="Three"></label>
 <label>What do you want to get done as rep this year?<textarea name="own_goal"></textarea></label>
+</section>
 
-<h2>4 &middot; Your office</h2>
-<p class="hint" style="margin-top:14px">Name the people who will work with you and what they do. You appoint them &mdash; they answer to you, not to the Council.</p>
+<section><div class="sh"><b>04</b><span>Your office</span></div>
+<p class="hint" style="margin-top:16px">Name the people who will work with you and what they do. You appoint them &mdash; they answer to you, not to the Council.</p>
 <label>Advisor<input type="text" name="office_advisor"></label>
 <label>Chief of Staff<input type="text" name="office_chief"></label>
 <label>Communications<span class="hint">Tells your class what the Council decided.</span><input type="text" name="office_comms"></label>
 <label>Another role<input type="text" name="office_other_role" placeholder="Role"></label>
-<label style="margin-top:10px"><input type="text" name="office_other_name" placeholder="Name"></label>
-<div class="tick"><input type="checkbox" id="solo"><label for="solo" style="margin:0">For now I&rsquo;ll run it myself</label></div>
+<label style="margin-top:12px"><input type="text" name="office_other_name" placeholder="Name"></label>
+<div class="tick"><input type="checkbox" id="solo"><label for="solo">For now I&rsquo;ll run it myself</label></div>
+</section>
 
-<h2>5 &middot; How your class reaches you</h2>
-<label>How will your classmates give you things to take to the Council?<select name="class_channel"><option value="">&mdash;</option><option>In person</option><option>A notebook or list</option><option>A group chat</option><option>Not decided yet</option></select></label>
-<label>Does your tutor give you time in tutor period?<select name="tutor_time"><option value="">&mdash;</option><option>Yes</option><option>No</option><option>Don&rsquo;t know</option></select></label>
-<div class="tick"><input type="checkbox" id="board"><label for="board" style="margin:0">List me on the Student Council board as the rep for my tutor group<span class="hint">Name and tutor group only. No personal contact is published.</span></label></div>
+<section><div class="sh"><b>05</b><span>How your class reaches you</span></div>
+<label>How will your classmates give you things to take to the Council?<select name="class_channel"><option value="">Choose&hellip;</option><option>In person</option><option>A notebook or list</option><option>A group chat</option><option>Not decided yet</option></select></label>
+<label>Does your tutor give you time in tutor period?<select name="tutor_time"><option value="">Choose&hellip;</option><option>Yes</option><option>No</option><option>Don&rsquo;t know</option></select></label>
+<div class="tick"><input type="checkbox" id="board"><label for="board">List me on the Student Council board as the rep for my tutor group<span class="hint">Name and tutor group only. No personal contact is published.</span></label></div>
+</section>
 
-<h2>6 &middot; Monday</h2>
+<section><div class="sh"><b>06</b><span>Monday</span></div>
 <label>What do you want me to cover?<textarea name="cover_on_monday"></textarea></label>
 <label>Anything else the office should know?<textarea name="anything_else"></textarea></label>
+</section>
 
-<div class="act"><button type="submit">Take office</button></div>
+<button type="submit">Take office</button>
 <div class="msg" id="m"></div>
-<p class="hint" style="margin-top:28px;text-align:center">Your answers go to the Office of the Secretary. They are not anonymous.</p>
+<p class="note">Your answers go to the Office of the Secretary. They are not anonymous.</p>
 </form>
-<div class="foot">The Office of Gustavo Saldanha &middot; St. Nicholas School</div>
+</div>
+<div class="foot">The Office of Gustavo Saldanha &middot; Student Council</div>
 </div>
 <script>
 var API="https://adamlaxpbvckihfscljf.supabase.co/functions/v1/office";
@@ -82,13 +111,13 @@ var d={};new FormData(f).forEach(function(v,k){d[k]=v});
 d.office_solo=document.getElementById('solo').checked;
 d.list_on_board=document.getElementById('board').checked;
 if(!d.full_name){m.textContent='Your name is needed.';return;}
-b.disabled=true;m.style.color='#78859F';m.textContent='Sending\u2026';
+b.disabled=true;m.style.color='#6E7B98';m.textContent='Sending\u2026';
 fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw 0;
 var n=d.full_name.split(' ')[0].replace(/[<>&]/g,'');
-document.getElementById('app').innerHTML='<div class="lh"><div class="a">The Office of</div><div class="b">Gustavo Saldanha</div><div class="r1"></div><div class="r2"></div><div class="c">Secretary &middot; Student Council</div></div>'+
-'<h1>Thank you, '+n+'</h1><p class="lede">That is on file. See you Monday.</p>'+
-'<div class="foot">The Office of Gustavo Saldanha &middot; St. Nicholas School</div>';
+document.getElementById('app').innerHTML='<div class="mast"><img src="https://adamlaxpbvckihfscljf.supabase.co/storage/v1/object/public/office/img/lockup-white.png" alt="The Office of Gustavo Saldanha — Secretary"></div><div class="rule"></div>'+
+'<div class="wrap"><h1>Thank you,<br><em>'+n+'</em></h1><div class="dash"></div>'+
+'<p class="lede">That is on file. See you Monday.</p></div><div class="foot">The Office of Gustavo Saldanha &middot; Student Council</div>';
 window.scrollTo(0,0);})
 .catch(function(){b.disabled=false;m.style.color='#C8102E';
 m.textContent='That did not send. Try again in a moment.';});

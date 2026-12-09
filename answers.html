@@ -1,40 +1,61 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Intake</title><style>:root{--navy:#0A1A48;--red:#C8102E;--ink:#1B2337;--mut:#78859F;--line:#DCE2EC;--bg:#fff;--fld:#FBFCFE}
+<title>Intake</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"><style>:root{--navy:#0A1A48;--red:#C8102E;--ink:#121A2E;--mut:#6E7B98;--line:#D9E0EC;--bg:#fff;--fld:#F7F9FC;--head:#0A1A48}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',Times,serif}
-.wrap{max-width:620px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:46px 80px}
-.lh{text-align:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.lh .a{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--mut)}
-.lh .b{font-size:34px;letter-spacing:1px;color:var(--navy);margin:12px 0 0;font-weight:700;line-height:1.1}
-.lh .r1{width:min(320px,70%);height:2px;background:var(--navy);margin:16px auto 0}
-.lh .r2{width:76px;height:2px;background:var(--red);margin:5px auto 0}
-.lh .c{font-size:11px;letter-spacing:3.4px;text-transform:uppercase;color:var(--mut);margin:14px 0 0}
-h1{font-size:30px;font-weight:400;line-height:1.25;color:var(--navy);margin:38px 0 0}
-.lede{font-size:17px;line-height:1.78;margin:20px 0 0}
-h2{font-size:11px;letter-spacing:2.8px;text-transform:uppercase;color:var(--mut);font-weight:400;margin:48px 0 0;padding-top:14px;border-top:1px solid var(--navy)}
-label{display:block;margin:24px 0 0;font-size:17px;line-height:1.5}
-.hint{display:block;font-size:14px;color:var(--mut);margin-top:5px;line-height:1.6}
-input[type=text],textarea,select{width:100%;margin-top:9px;padding:12px 13px;border:1px solid var(--line);border-radius:0;font-family:inherit;font-size:16px;color:var(--ink);background:var(--fld)}
-textarea{min-height:78px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--navy);outline-offset:-2px}
-.tick{display:flex;gap:11px;align-items:flex-start;margin:18px 0 0;font-size:16px;line-height:1.55}
-.tick input{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--red)}
-.act{text-align:center;margin:46px 0 0}
-button{font-family:inherit;font-size:12px;letter-spacing:3.2px;text-transform:uppercase;color:var(--navy);background:none;border:1px solid var(--navy);padding:15px 40px;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+ font-size:16px;-webkit-font-smoothing:antialiased}
+.mast{background:var(--navy);text-align:center;
+ padding-block:30px 28px;
+ padding-left:max(20px,env(safe-area-inset-left,0px));
+ padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mast img{width:360px;max-width:78%;height:auto;display:inline-block}
+.rule{height:6px;background:var(--red)}
+.wrap{max-width:660px;margin:0 auto;
+ padding-left:max(20px,env(safe-area-inset-left,0px));
+ padding-right:max(20px,env(safe-area-inset-right,0px));
+ padding-block:52px 84px}
+h1{font-size:clamp(34px,8vw,54px);font-weight:900;letter-spacing:-.02em;line-height:.98;
+ color:var(--head);margin:0;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+.dash{width:92px;height:6px;background:var(--red);margin:24px 0 0}
+.lede{font-size:18px;line-height:1.62;color:var(--mut);margin:24px 0 0;max-width:46em}
+section{margin-top:54px;border-top:2px solid var(--navy);padding-top:20px}
+.sh{display:flex;align-items:baseline;gap:16px}
+.sh b{font-size:40px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.03em}
+.sh span{font-size:13px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;color:var(--navy)}
+label{display:block;margin:26px 0 0;font-size:16px;font-weight:600;line-height:1.45}
+.hint{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:6px;line-height:1.6}
+input[type=text],textarea,select{width:100%;margin-top:10px;padding:13px 14px;
+ border:1.5px solid var(--line);border-radius:3px;font-family:inherit;font-size:16px;
+ font-weight:500;color:var(--ink);background:var(--fld)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);background:var(--bg)}
+.tick{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0}
+.tick input{margin-top:3px;width:19px;height:19px;flex:0 0 auto;accent-color:var(--red)}
+.tick label{margin:0;font-weight:600}
+button{display:block;width:100%;margin:52px 0 0;border:0;border-radius:3px;
+ background:var(--red);color:#fff;font-family:inherit;font-size:15px;font-weight:700;
+ letter-spacing:3px;text-transform:uppercase;padding:21px;cursor:pointer}
 button[disabled]{opacity:.45;cursor:default}
-.msg{margin-top:18px;font-size:15px;color:var(--red);min-height:20px;text-align:center}
-.foot{border-top:1px solid var(--line);margin-top:54px;padding-top:14px;text-align:center;font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:var(--mut)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1020;--ink:#E7ECF7;--mut:#95A2BF;--line:#27314C;--fld:#121A2E;--navy:#C9D6F2;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1020;--ink:#E7ECF7;--mut:#95A2BF;--line:#27314C;--fld:#121A2E;--navy:#C9D6F2;color-scheme:dark}
-article{border-top:1px solid var(--navy);margin-top:36px;padding-top:16px}
-h3{font-weight:400;font-size:23px;margin:0;color:var(--navy)}
-h3 small{color:var(--mut);font-size:12px;letter-spacing:2.4px;text-transform:uppercase;margin-left:8px}
-time{display:block;color:var(--mut);font-size:12px;margin-top:5px}
-dt{color:var(--red);font-size:10px;letter-spacing:2.4px;text-transform:uppercase;margin-top:16px}
-dd{margin:4px 0 0;font-size:17px;line-height:1.6}</style></head><body>
-<div class="wrap"><div class="lh"><div class="a">The Office of</div><div class="b">Gustavo Saldanha</div><div class="r1"></div><div class="r2"></div><div class="c">Secretary &middot; Student Council</div></div><h1>Class rep intake</h1><div id="o"><p class="lede">Loading&hellip;</p></div>
-<div class="foot">The Office of Gustavo Saldanha &middot; St. Nicholas School</div></div>
+.msg{margin-top:16px;font-size:15px;font-weight:600;color:var(--red);min-height:20px;text-align:center}
+.note{margin-top:30px;font-size:13px;color:var(--mut);text-align:center;line-height:1.6}
+.foot{background:var(--navy);color:#8FA3CE;font-size:11px;font-weight:600;letter-spacing:2.6px;
+ text-transform:uppercase;text-align:center;padding-block:18px;
+ padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0B1020;--ink:#E9EEF9;--mut:#93A1C0;--line:#283457;--fld:#121A2E;--head:#E9EEF9;color-scheme:dark}
+ section{border-top-color:#2E3C64}}
+:root[data-theme="dark"]{--bg:#0B1020;--ink:#E9EEF9;--mut:#93A1C0;--line:#283457;--fld:#121A2E;--head:#E9EEF9;color-scheme:dark}
+article{margin-top:44px;border-top:2px solid var(--navy);padding-top:18px}
+h3{font-size:26px;font-weight:900;letter-spacing:-.01em;margin:0;color:var(--head)}
+h3 small{display:block;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--red);margin-top:6px}
+time{display:block;color:var(--mut);font-size:13px;margin-top:8px}
+dl{margin:18px 0 0}
+dt{color:var(--mut);font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;margin-top:18px}
+dd{margin:5px 0 0;font-size:17px;font-weight:500;line-height:1.55}</style></head><body>
+<div class="mast"><img src="https://adamlaxpbvckihfscljf.supabase.co/storage/v1/object/public/office/img/lockup-white.png" alt="The Office of Gustavo Saldanha — Secretary"></div><div class="rule"></div><div class="wrap"><h1>Class rep<br><em>Intake</em></h1><div class="dash"></div>
+<div id="o"><p class="lede">Loading&hellip;</p></div></div><div class="foot">The Office of Gustavo Saldanha &middot; Student Council</div>
 <script>
 var API="https://adamlaxpbvckihfscljf.supabase.co/functions/v1/office";
 var k=new URLSearchParams(location.search).get('k')||'';
@@ -51,7 +72,7 @@ var dl=Object.keys(x).filter(function(c){
 return c!=='id'&&c!=='created_at'&&c!=='full_name'&&c!=='tutor_group'
 &&x[c]!==null&&x[c]!==''&&x[c]!==false;})
 .map(function(c){return '<dt>'+c.replace(/_/g,' ')+'</dt><dd>'+esc(x[c])+'</dd>';}).join('');
-return '<article><h3>'+esc(x.full_name)+'<small>'+esc(x.tutor_group)+'</small></h3>'+
+return '<article><h3>'+esc(x.full_name)+'<small>'+esc(x.tutor_group||'&mdash;')+'</small></h3>'+
 '<time>'+esc(String(x.created_at).slice(0,16).replace('T',' '))+'</time><dl>'+dl+'</dl></article>';
 }).join('');
 }).catch(function(){o.innerHTML='<p class="lede">Could not load.</p>';});
